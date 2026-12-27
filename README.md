@@ -44,7 +44,6 @@ The Mac build (`./build_mac.sh`), the recompiler and the checks are described un
 | A, B, L, R, ZL, ZR | fire |
 | Y | holding the stylus fires: on / off |
 | START | coin, then start |
-| SELECT | picture: pixel-exact or full width |
 | Up / Down | 3D depth |
 | START + SELECT | quit |
 
@@ -65,8 +64,8 @@ stick through an ADC0809. Build: `n3ds/build.sh bsharkj` → `n3ds/out/bsharkj.3
   driver never reads them); they are not part of the game files.
 - **Controls**: the touch screen is the picture, 1:1: touch a point and the sight goes there; holding the stylus
   fires (Y toggles that); C-Stick or Circle Pad move the aim point too, and it stays where it is left; A, B, L, R,
-  ZL, ZR fire; START coin then start; SELECT pixel-exact / full width; Up/Down 3D depth; START+SELECT quit.
-  Depth, width and hold-to-fire are saved in `bsharkj-depth.txt`. The 3DS sets the game's Speed of Sight DIP to
+  ZL, ZR fire; START coin then start; Up/Down 3D depth; START+SELECT quit.
+  Depth and hold-to-fire are saved in `bsharkj-depth.txt`. The 3DS sets the game's Speed of Sight DIP to
   Fastest (MAME's default is Fast; test runs keep Fast so hashes match).
 - **The stick is a position the sight glides to**: game X = 131 + 2.83 per ADC step from 0x80, Y = 91 + 2.5 up /
   2.4 down (sight at main RAM 0x10ddae/0x10ddb0), drawn at picture (287 - X, Y + 23). The game moves the sight
@@ -104,7 +103,7 @@ EEPROM `othunder-eeprom.bin` are written there on quit).
 
 - **Controls** (as the Steel Gunner port): drag on the touch screen to move the sight (relative), holding the
   stylus fires (Y toggles that); C-Stick or Circle Pad move the sight; A fires; B, L, R, ZL, ZR the rocket;
-  START coin then start; SELECT pixel-exact / full width; Up/Down 3D depth; Left/Right touch speed; all saved.
+  START coin then start; Up/Down 3D depth; Left/Right touch speed; all saved.
 - **Sight**: the game draws none (the cabinet guns were fixed); ours is drawn at the screen plane. Gun
   calibration (src/input.c) fitted from where bullet sparks land: x 0x20/0x80/0xe0 → 280/160/40,
   y 0x20/0x40/0x80 → 17/47/107 (picture as shown; the picture is mirrored, as MAME's ORIENTATION_FLIP_X).
